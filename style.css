@@ -382,7 +382,7 @@ button {
 
 .trust__title {
     margin-bottom: 15px;
-    font-size: 21px;
+    font-size: 16px;
     font-weight: 300;
     line-height: 1.2;
     letter-spacing: -0.035em;
@@ -392,7 +392,7 @@ button {
 .trust__description {
     max-width: 600px;
     margin-bottom: 10px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 300;
     line-height: 2;
     letter-spacing: 0.01em;
@@ -400,7 +400,7 @@ button {
 }
 
 .trust__signature {
-    font-size: 14px;
+    font-size: 10px;
     font-weight: 300;
     line-height: 1;
     letter-spacing: 0.02em;
@@ -411,7 +411,7 @@ button {
 /* ─── موبايل صغير (حتى 480px) ─── */
 @media (max-width: 480px) {
     .trust {
-        padding: 40px 16px;
+        padding: 60px 16px;
     }
     .trust__description {
         max-width: 100%;
@@ -422,7 +422,7 @@ button {
 /* ─── تابلت (من 768px) ─── */
 @media (min-width: 768px) {
     .trust {
-        padding: 60px 40px;
+        padding: 72px 40px;
     }
     .trust__title {
         font-size: 20px;
@@ -496,7 +496,7 @@ button {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    padding: 40px 10px;
+    padding: 60px 10px;
 }
 
 .work__header {
@@ -506,7 +506,7 @@ button {
 }
 
 .work__title {
-    font-size: 21px;
+    font-size: 16px;
     font-weight: 300;
     letter-spacing: 0.02em;
     text-transform: uppercase;
@@ -515,7 +515,7 @@ button {
 
 .work__subtitle {
     max-width: 560px;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 300;
     line-height: 2;
     letter-spacing: 0.015em;
