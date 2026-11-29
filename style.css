@@ -336,14 +336,12 @@ button {
 }
 
 @media (min-width: 1024px) {
-    
-
     .stage__content h1 {
         margin-bottom: 12px;
         font-size: 26px;
-     
+
         letter-spacing: 5px;
-          font-weight: 300;
+        font-weight: 300;
     }
 
     .stage__content p {
@@ -376,7 +374,7 @@ button {
 
 .trust__content {
     width: 100%;
-    max-width: 1200px;   /* يمنع التمدد الزائد على الشاشات الكبيرة */
+    max-width: 1200px; /* يمنع التمدد الزائد على الشاشات الكبيرة */
     margin: 0 auto;
 }
 
@@ -411,7 +409,7 @@ button {
 /* ─── موبايل صغير (حتى 480px) ─── */
 @media (max-width: 480px) {
     .trust {
-        padding: 60px 16px;
+        padding: 40px 16px;
     }
     .trust__description {
         max-width: 100%;
@@ -422,7 +420,7 @@ button {
 /* ─── تابلت (من 768px) ─── */
 @media (min-width: 768px) {
     .trust {
-        padding: 72px 40px;
+        padding: 60px 40px;
     }
     .trust__title {
         font-size: 20px;
@@ -476,7 +474,7 @@ button {
 .work {
     --work-card-width: var(--card-width, 260px);
     --work-card-height: var(--card-height, 150px);
-    background-color: #f5f4f2;
+
     display: flex;
     flex-direction: column;
 }
@@ -496,7 +494,7 @@ button {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    padding: 60px 10px;
+    padding: 40px 10px;
 }
 
 .work__header {
