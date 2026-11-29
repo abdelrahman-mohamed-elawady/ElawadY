@@ -336,29 +336,30 @@ button {
 }
 
 @media (min-width: 1024px) {
-    .stage__content {
-        padding: 0 40px;
-    }
+    
 
     .stage__content h1 {
         margin-bottom: 12px;
-        font-size: 34px;
+        font-size: 26px;
+     
         letter-spacing: 5px;
+          font-weight: 300;
     }
 
     .stage__content p {
-        margin-bottom: 32px;
+        margin-bottom: 16px;
         letter-spacing: 1.5px;
+        font-weight: 300;
     }
 
     .stage__cta {
-        padding: 12px 36px;
+        padding: 10px 40px;
         font-size: 13px;
-        letter-spacing: 4px;
+        letter-spacing: 2px;
     }
 
     .stage__dots {
-        bottom: 36px;
+        bottom: 10px;
     }
 }
 
@@ -370,34 +371,31 @@ button {
     width: 100%;
     padding: 40px 20px;
     background: #fff;
+    box-sizing: border-box;
 }
 
 .trust__content {
     width: 100%;
-    max-width: 780px;
+    max-width: 1200px;   /* يمنع التمدد الزائد على الشاشات الكبيرة */
     margin: 0 auto;
 }
 
 .trust__title {
     margin-bottom: 15px;
-
     font-size: 16px;
     font-weight: 300;
     line-height: 1.2;
     letter-spacing: -0.035em;
-
     color: #6e6e73;
 }
 
 .trust__description {
     max-width: 600px;
     margin-bottom: 10px;
-
     font-size: 13px;
     font-weight: 300;
     line-height: 2;
     letter-spacing: 0.01em;
-
     color: #6e6e73;
 }
 
@@ -407,10 +405,70 @@ button {
     line-height: 1;
     letter-spacing: 0.02em;
     text-align: right;
-
     color: #000;
 }
 
+/* ─── موبايل صغير (حتى 480px) ─── */
+@media (max-width: 480px) {
+    .trust {
+        padding: 40px 16px;
+    }
+    .trust__description {
+        max-width: 100%;
+        line-height: 1.8;
+    }
+}
+
+/* ─── تابلت (من 768px) ─── */
+@media (min-width: 768px) {
+    .trust {
+        padding: 60px 40px;
+    }
+    .trust__title {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+    .trust__description {
+        font-size: 14px;
+        max-width: 640px;
+        margin-bottom: 14px;
+    }
+    .trust__signature {
+        font-size: 11px;
+    }
+}
+
+/* ─── لابتوب (من 1024px) ─── */
+@media (min-width: 1024px) {
+    .trust {
+        padding: 80px 30px;
+    }
+    .trust__title {
+        font-size: 24px;
+        margin-bottom: 24px;
+    }
+    .trust__description {
+        font-size: 15px;
+        max-width: 700px;
+    }
+    .trust__signature {
+        font-size: 12px;
+    }
+}
+
+/* ─── شاشات كبيرة (من 1440px) ─── */
+@media (min-width: 1440px) {
+    .trust {
+        padding: 100px 40px;
+    }
+    .trust__title {
+        font-size: 28px;
+    }
+    .trust__description {
+        font-size: 16px;
+        max-width: 760px;
+    }
+}
 /* ════════════════════════════════════════════════════════════
    6. WORK
    ════════════════════════════════════════════════════════════ */
@@ -438,7 +496,7 @@ button {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    padding: 20px 10px;
+    padding: 40px 10px;
 }
 
 .work__header {
