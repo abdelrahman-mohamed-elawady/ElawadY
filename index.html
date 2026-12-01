@@ -23,10 +23,8 @@
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/luxiev.jpeg" />
 
-        <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300&display=swap" rel="stylesheet" />
 
         <link rel="stylesheet" href="style.css" />
     </head>
@@ -45,22 +43,12 @@
                     <span aria-hidden="true"></span>
                 </button>
 
-                <a class="header__logo-link" href="#" aria-label="LUXIEV Home">
-                    <img class="header__logo" src="/logo.svg" alt="LUXIEV" />
+                <a class="header__logo-link" href="#" aria-label="Home">
+                    <img class="header__logo" src="logo.svg" alt="MEILM" />
                 </a>
 
-                <a class="header__email" href="mailto:abdelrahman.mohamed.elawady@email.com" aria-label="Send an email">
-                    <svg
-                        class="header__icon"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true">
-                        <path d="m22 2-7 20-4-9-9-4Z" />
-                        <path d="M22 2 11 13" />
-                    </svg>
+                <a class="header__email" href="#" aria-label="">
+                    <img class="header__icon" src="icons8-crane-bird-50.png" alt="" aria-hidden="true" />
                 </a>
             </div>
         </header>
@@ -71,6 +59,9 @@
                 <div class="stage__videos">
                     <video class="stage__video is-active" muted playsinline preload="auto">
                         <source src="hero-serum-wide.webm" type="video/webm" />
+                    </video>
+                    <video class="stage__video" muted playsinline preload="none">
+                        <source data-src="hero-serum-wide.webm" type="video/webm" />
                     </video>
                     <video class="stage__video" muted playsinline preload="none">
                         <source data-src="hero-serum-wide.webm" type="video/webm" />
@@ -88,39 +79,88 @@
                 <div class="stage__dots" id="stage-dots"></div>
             </section>
 
-            <!-- Trust -->
-            <section id="trust" class="trust">
-                <div class="trust__content">
-                    <h2 class="trust__title">What We Are</h2>
+            <section class="categories-section">
+                <div class="categories-header">
+                    <h2>Explore by Category</h2>
+                </div>
 
-                    <p class="trust__description">
-                        Every creation begins with a vision Every vision begins with a feeling We give the unseen a
-                        presence and the intangible a form Where ideas become experiences and experiences become
-                        something that lasts
-                    </p>
+                <div class="categories-wrapper">
+                    <div class="categories-track" id="categoriesTrack">
+                        <a href="#" class="category-card">
+                            <div class="category-image">
+                                <img src="2.png" alt="alt" />
+                            </div>
+                            <h3>Website</h3>
+                        </a>
 
-                    <p class="trust__signature">عlawady</p>
+                        <a href="#" class="category-card">
+                            <div class="category-image">
+                                <img src="images/category-2.jpg" alt="alt" />
+                            </div>
+                            <h3>Website</h3>
+                        </a>
+
+                        <a href="#" class="category-card">
+                            <div class="category-image">
+                                <img src="images/category-3.jpg" alt="alt" />
+                            </div>
+                            <h3>Website</h3>
+                        </a>
+
+                        <a href="#" class="category-card">
+                            <div class="category-image">
+                                <img src="images/category-4.jpg" alt="alt" />
+                            </div>
+                            <h3>Website</h3>
+                        </a>
+
+                        <a href="#" class="category-card">
+                            <div class="category-image">
+                                <img src="images/category-5.jpg" alt="alt" />
+                            </div>
+                            <h3>Website</h3>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="categories-controls">
+                    <button id="prevCategory" aria-label="Previous">
+                        <i data-lucide="chevron-left"></i>
+                    </button>
+
+                    <button id="nextCategory" aria-label="Next">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
                 </div>
             </section>
 
             <!-- Work -->
-            <section id="work" class="work" aria-labelledby="work-title">
-                
-  <img class="work__banner" src="5.jpg" alt="" loading="lazy" decoding="async" />
+            <section id="work" class="work">
+                <img class="work__banner" src="1.jpg" alt="alt" loading="lazy" decoding="async" />
                 <div class="work__inner">
-                    <header class="work__header">
-                        <h2 class="work__title" id="work-title">Work</h2>
-                        <p class="work__subtitle">Where intention takes shape</p>
-                    </header>
+                    <div class="work__header">
+                        <h2 class="work__title" id="work-title">Featured Work</h2>
+                        <p class="work__subtitle">Explore a selection of projects</p>
+                    </div>
 
                     <ul class="work__track" id="work-track">
                         <li class="work-card">
                             <div class="work-card__media">
-                                <img class="work-card__image" src="assets/images/luxiev.webp" alt="E-commerce project preview" loading="lazy" decoding="async" />
+                                <img class="work-card__image" src="4.jpg" alt="alt" loading="lazy" decoding="async" />
                                 <div class="work-card__overlay">
                                     <a class="work-card__link" href="#" target="_blank" rel="noopener">
                                         Visit Website
-                                        <svg class="work-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+                                        <svg
+                                            class="work-card__icon"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true">
+                                            <path d="M7 7h10v10" />
+                                            <path d="M7 17 17 7" />
+                                        </svg>
                                     </a>
                                 </div>
                             </div>
@@ -128,11 +168,21 @@
 
                         <li class="work-card">
                             <div class="work-card__media">
-                                <img class="work-card__image" src="assets/images/luxiev.webp" alt="E-commerce project preview" loading="lazy" decoding="async" />
+                                <img class="work-card__image" src="2.png" alt="alt" loading="lazy" decoding="async" />
                                 <div class="work-card__overlay">
                                     <a class="work-card__link" href="#" target="_blank" rel="noopener">
                                         Visit Website
-                                        <svg class="work-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+                                        <svg
+                                            class="work-card__icon"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true">
+                                            <path d="M7 7h10v10" />
+                                            <path d="M7 17 17 7" />
+                                        </svg>
                                     </a>
                                 </div>
                             </div>
@@ -140,11 +190,21 @@
 
                         <li class="work-card">
                             <div class="work-card__media">
-                                <img class="work-card__image" src="5.jpg" alt="E-commerce project preview" loading="lazy" decoding="async" />
+                                <img class="work-card__image" src="5.jpg" alt="alt" loading="lazy" decoding="async" />
                                 <div class="work-card__overlay">
                                     <a class="work-card__link" href="#" target="_blank" rel="noopener">
                                         Visit Website
-                                        <svg class="work-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+                                        <svg
+                                            class="work-card__icon"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true">
+                                            <path d="M7 7h10v10" />
+                                            <path d="M7 17 17 7" />
+                                        </svg>
                                     </a>
                                 </div>
                             </div>
@@ -152,11 +212,21 @@
 
                         <li class="work-card">
                             <div class="work-card__media">
-                                <img class="work-card__image" src="2.png" alt="Personal website preview" loading="lazy" decoding="async" />
+                                <img class="work-card__image" src="2.png" alt="alt" loading="lazy" decoding="async" />
                                 <div class="work-card__overlay">
                                     <a class="work-card__link" href="#" target="_blank" rel="noopener">
                                         Visit Website
-                                        <svg class="work-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+                                        <svg
+                                            class="work-card__icon"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true">
+                                            <path d="M7 7h10v10" />
+                                            <path d="M7 17 17 7" />
+                                        </svg>
                                     </a>
                                 </div>
                             </div>
@@ -164,120 +234,87 @@
 
                         <li class="work-card">
                             <div class="work-card__media">
-                                <img class="work-card__image" src="4.jpg" alt="Landing page preview" loading="lazy" decoding="async" />
+                                <img class="work-card__image" src="4.jpg" alt="alt" loading="lazy" decoding="async" />
                                 <div class="work-card__overlay">
                                     <a class="work-card__link" href="#" target="_blank" rel="noopener">
                                         Visit Website
-                                        <svg class="work-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </li>
-
-                        <li class="work-card">
-                            <div class="work-card__media">
-                                <img class="work-card__image" src="assets/images/luxiev.webp" alt="Landing page preview" loading="lazy" decoding="async" />
-                                <div class="work-card__overlay">
-                                    <a class="work-card__link" href="#" target="_blank" rel="noopener">
-                                        Visit Website
-                                        <svg class="work-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </li>
-
-                        <li class="work-card">
-                            <div class="work-card__media">
-                                <img class="work-card__image" src="assets/images/luxiev.webp" alt="Website preview" loading="lazy" decoding="async" />
-                                <div class="work-card__overlay">
-                                    <a class="work-card__link" href="#" target="_blank" rel="noopener">
-                                        Visit Website
-                                        <svg class="work-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </li>
-
-                        <li class="work-card">
-                            <div class="work-card__media">
-                                <img class="work-card__image" src="assets/images/luxiev.webp" alt="Website preview" loading="lazy" decoding="async" />
-                                <div class="work-card__overlay">
-                                    <a class="work-card__link" href="#" target="_blank" rel="noopener">
-                                        Visit Website
-                                        <svg class="work-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+                                        <svg
+                                            class="work-card__icon"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true">
+                                            <path d="M7 7h10v10" />
+                                            <path d="M7 17 17 7" />
+                                        </svg>
                                     </a>
                                 </div>
                             </div>
                         </li>
                     </ul>
-
-                    <div class="work-controls">
-                        <p class="work-controls__counter" aria-live="polite">
-                            <span id="work-current">01</span>
-                            <span class="work-controls__separator">/</span>
-                            <span id="work-total">08</span>
-                        </p>
-
-                        <div class="work-controls__progress">
-                            <div class="work-controls__progress-fill" id="work-progress"></div>
-                        </div>
-
-                        <div class="work-controls__arrows">
-                            <button type="button" class="work-controls__arrow" data-work-dir="-1" aria-label="Previous project">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
-                                    <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </button>
-                            <button type="button" class="work-controls__arrow" data-work-dir="1" aria-label="Next project">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
-                                    <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
                 </div>
             </section>
 
-            <!-- Our story -->
-            
-        </main>
+            <section class="philosophy">
+                <div class="philosophy-inner">
+                    <h2 class="philosophy-title">Why MEILM</h2>
 
-        <footer class="site-footer">
-            <div class="site-footer__top">
-                <div class="site-footer__brand">
-                    <img class="site-footer__logo" src="/logo-footer.svg" alt="LUXIEV" />
-                    <p class="site-footer__tagline">The Details Tell The Story</p>
-                </div>
+                    <p class="philosophy-text">
+                        At MEILM, we believe that true style is quiet. Every piece is designed to last beyond a season,
+                        crafted with care from honest materials and finished with attention to the smallest detail. We
+                        create for those who value simplicity, comfort, and timeless elegance, because less, done well,
+                        is always more.
+                    </p>
 
-                <div class="site-footer__social">
-                    <p class="site-footer__heading">Follow Us</p>
-
-                    <div class="site-footer__icons">
-                        <a
-                            href="https://instagram.com/abdelrhmanelawady"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Instagram">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <path
-                                    fill="currentColor"
-                                    d="M7.03 0.08C5.75 0.14 4.88 0.34 4.12 0.65C3.33 0.96 2.66 1.37 2 2.04C1.34 2.71 0.93 3.38 0.62 4.17C0.32 4.94 0.12 5.81 0.06 7.09C0 8.37 -0.01 8.78 0 12.04C0.01 15.3 0.02 15.71 0.08 16.99C0.14 18.27 0.34 19.14 0.65 19.9C0.96 20.69 1.37 21.36 2.04 22.02C2.71 22.68 3.38 23.09 4.17 23.4C4.94 23.7 5.81 23.9 7.09 23.96C8.37 24.02 8.78 24.03 12.04 24.02C15.3 24.01 15.71 24 16.99 23.94C18.27 23.88 19.14 23.68 19.9 23.37C20.69 23.06 21.36 22.65 22.02 21.98C22.68 21.31 23.09 20.64 23.4 19.85C23.7 19.08 23.9 18.21 23.96 16.93C24.02 15.65 24.03 15.24 24.02 11.98C24.01 8.72 24 8.31 23.94 7.03C23.88 5.75 23.68 4.88 23.37 4.12C23.06 3.33 22.65 2.66 21.98 2C21.31 1.34 20.64 0.93 19.85 0.62C19.08 0.32 18.21 0.12 16.93 0.06C15.65 0 15.24 -0.01 11.98 0C8.72 0.01 8.31 0.02 7.03 0.08ZM7.17 21.96C6 21.91 5.36 21.71 4.94 21.55C4.38 21.33 3.98 21.07 3.56 20.65C3.14 20.23 2.88 19.83 2.66 19.27C2.5 18.85 2.3 18.21 2.25 17.04C2.19 15.78 2.18 15.4 2.17 12.03C2.16 8.66 2.17 8.28 2.23 7.02C2.28 5.85 2.48 5.21 2.64 4.79C2.86 4.23 3.12 3.83 3.54 3.41C3.96 2.99 4.36 2.73 4.92 2.51C5.34 2.35 5.98 2.15 7.15 2.1C8.41 2.04 8.79 2.03 12.16 2.02C15.53 2.01 15.91 2.02 17.17 2.08C18.34 2.13 18.98 2.33 19.4 2.49C19.96 2.71 20.36 2.97 20.78 3.39C21.2 3.81 21.46 4.21 21.68 4.77C21.84 5.19 22.04 5.83 22.09 7C22.15 8.26 22.16 8.64 22.17 12.01C22.18 15.38 22.17 15.76 22.11 17.02C22.06 18.19 21.86 18.83 21.7 19.25C21.48 19.81 21.22 20.21 20.8 20.63C20.38 21.05 19.98 21.31 19.42 21.53C19 21.69 18.36 21.89 17.19 21.94C15.93 22 15.55 22.01 12.18 22.02C8.81 22.03 8.43 22.02 7.17 21.96ZM17.2 5.58C17.2 6.37 17.84 7.01 18.63 7.01C19.42 7.01 20.06 6.37 20.06 5.58C20.06 4.79 19.42 4.15 18.63 4.15C17.84 4.15 17.2 4.79 17.2 5.58ZM5.84 12C5.84 15.4 8.6 18.16 12 18.16C15.4 18.16 18.16 15.4 18.16 12C18.16 8.6 15.4 5.84 12 5.84C8.6 5.84 5.84 8.6 5.84 12ZM8 12C8 9.79 9.79 8 12 8C14.21 8 16 9.79 16 12C16 14.21 14.21 16 12 16C9.79 16 8 14.21 8 12Z" />
-                            </svg>
-                        </a>
-
-                        <a
-                            href="https://wa.me/201012647771"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="WhatsApp">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <path
-                                    fill="currentColor"
-                                    d="M20.52 3.48A11.87 11.87 0 0 0 12.07 0C5.5 0 .16 5.34.15 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.9 11.9 0 0 0 5.78 1.47h.01c6.57 0 11.91-5.34 11.92-11.91a11.85 11.85 0 0 0-3.48-8.43ZM12.08 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9a9.83 9.83 0 0 1 7 2.9 9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.2 5.08 4.48.71.3 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
-                            </svg>
-                        </a>
+                    <div class="philosophy-signature">
+                        <!-- حط الـ SVG بتاع التوقيع هنا -->
                     </div>
                 </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-inner">
+                <div class="footer-top">
+                    <div class="footer-legal">
+                        <h3 class="footer-title">Legal &amp; Privacy</h3>
+                    </div>
+
+                    <span class="footer-divider" aria-hidden="true"></span>
+
+                    <div class="footer-social">
+                        <p class="footer-social-title">Follow Us</p>
+                        <div class="footer-social-icons">
+                            <a href="#" aria-label="Instagram">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                                </svg>
+                            </a>
+                            <a href="#" aria-label="Pinterest">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641 0 12.017 0z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="footer-line" />
+
+                <a href="#" class="footer-logo" aria-label="MEILM">
+                    <img src="Logo-Footer-Mobile.svg" alt="MEILM" class="footer-logo-img" />
+                </a>
             </div>
         </footer>
 
@@ -290,7 +327,11 @@
                     <div class="nav-projects__track">
                         <a href="#" class="nav-project">
                             <div class="nav-project__image">
-                                <img src="/assets/images/luxiev.webp" alt="E-commerce website project" loading="lazy" decoding="async" />
+                                <img
+                                    src="/assets/images/luxiev.webp"
+                                    alt="E-commerce website project"
+                                    loading="lazy"
+                                    decoding="async" />
                             </div>
                             <div class="nav-project__info">
                                 <h3 class="nav-project__name">Website</h3>
@@ -300,7 +341,11 @@
 
                         <a href="#" class="nav-project">
                             <div class="nav-project__image">
-                                <img src="/assets/images/luxiev.webp" alt="Corporate website project" loading="lazy" decoding="async" />
+                                <img
+                                    src="/assets/images/luxiev.webp"
+                                    alt="Corporate website project"
+                                    loading="lazy"
+                                    decoding="async" />
                             </div>
                             <div class="nav-project__info">
                                 <h3 class="nav-project__name">Website</h3>
@@ -310,7 +355,11 @@
 
                         <a href="#" class="nav-project">
                             <div class="nav-project__image">
-                                <img src="/assets/images/luxiev.webp" alt="Portfolio website project" loading="lazy" decoding="async" />
+                                <img
+                                    src="/assets/images/luxiev.webp"
+                                    alt="Portfolio website project"
+                                    loading="lazy"
+                                    decoding="async" />
                             </div>
                             <div class="nav-project__info">
                                 <h3 class="nav-project__name">Website</h3>
@@ -326,7 +375,12 @@
                 </nav>
             </div>
         </div>
+        <script src="https://unpkg.com/lucide@latest"></script>
 
-      <script src="script.js"></script>
+        <script>
+            lucide.createIcons();
+        </script>
+
+        <script src="script.js"></script>
     </body>
 </html>
