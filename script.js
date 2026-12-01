@@ -1,279 +1,555 @@
-/* ════════════════════════════════════════════════════════════
-   TABLE OF CONTENTS
-   1. Header — solid background after scrolling
-   2. Navigation dropdown
-   3. Stage — video switcher, dots, scroll-to-work
-   4. Work — slider (progress bar, arrows, counter)
-   ════════════════════════════════════════════════════════════ */
+const track = document.getElementById("categoriesTrack");
 
-/* ════════════════════════════════════════════════════════════
-   1. HEADER
-   ════════════════════════════════════════════════════════════ */
+const nextBtn = document.getElementById("nextCategory");
+const prevBtn = document.getElementById("prevCategory");
+
+nextBtn.addEventListener("click", () => {
+  track.scrollBy({
+    left: 350,
+    behavior: "smooth"
+  });
+});
+
+prevBtn.addEventListener("click", () => {
+  track.scrollBy({
+    left: -350,
+    behavior: "smooth"
+  });
+});
+
+/* =========================================================
+   LUXIEV — INTERACTIONS
+   Header · Navigation · Stage · Work slider
+   ========================================================= */
 
 (() => {
-  const header = document.querySelector(".header");
-  if (!header) return;
+  "use strict";
 
-  const SCROLL_THRESHOLD = 50;
-  let ticking = false;
-
-  const update = () => {
-    header.classList.toggle("header--scrolled", window.scrollY > SCROLL_THRESHOLD);
-    ticking = false;
+  const SELECTORS = {
+    header: ".header",
+    menuToggle: "#nav-toggle",
+    menu: "#nav-menu",
+    stage: "#stage",
+    stageCta: "#stage-cta",
+    stageDots: "#stage-dots",
+    stageVideos: ".stage__video",
+    work: "#work",
+    workTrack: "#work-track",
+    workCards: ".work-card",
+    workProgress: "#work-progress",
+    workCurrent: "#work-current",
+    workTotal: "#work-total",
+    workArrows: "[data-work-dir]"
   };
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(update);
-    },
-    { passive: true }
-  );
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  update();
-})();
+  const pad = (value) => String(value).padStart(2, "0");
 
-/* ════════════════════════════════════════════════════════════
-   2. NAVIGATION DROPDOWN
-   ════════════════════════════════════════════════════════════ */
+  /* ---------------------------------------------------------
+     1. HEADER
+     --------------------------------------------------------- */
 
-(() => {
-  const toggle = document.getElementById("nav-toggle");
-  const menu = document.getElementById("nav-menu");
-  if (!toggle || !menu) return;
+  function initHeader() {
+    const header = document.querySelector(SELECTORS.header);
+    if (!header) return;
 
-  const isOpen = () => menu.classList.contains("is-open");
+    const threshold = 50;
+    let frame = 0;
 
-  const setOpen = (open) => {
-    menu.classList.toggle("is-open", open);
-    toggle.classList.toggle("is-active", open);
-    toggle.setAttribute("aria-expanded", String(open));
-  };
+    const update = () => {
+      header.classList.toggle("header--scrolled", window.scrollY > threshold);
 
-  toggle.addEventListener("click", () => setOpen(!isOpen()));
-
-  // Close when any link inside the menu is clicked
-  menu.addEventListener("click", (e) => {
-    if (e.target.closest("a")) setOpen(false);
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && isOpen()) setOpen(false);
-  });
-
-  // Close when clicking outside
-  document.addEventListener("click", (e) => {
-    if (isOpen() && !toggle.contains(e.target) && !menu.contains(e.target)) {
-      setOpen(false);
-    }
-  });
-})();
-
-/* ════════════════════════════════════════════════════════════
-   3. STAGE
-   ════════════════════════════════════════════════════════════ */
-
-(() => {
-  const section = document.getElementById("stage");
-  const cta = document.getElementById("stage-cta");
-  const workSection = document.getElementById("work");
-  const videos = document.querySelectorAll(".stage__video");
-  const dotsWrap = document.getElementById("stage-dots");
-
-  if (!section || !videos.length) return;
-
-  let current = 0;
-  let visible = false;
-  let switching = false;
-
-  /* ---------- CTA: scroll to work ---------- */
-
-  cta?.addEventListener("click", () => {
-    if (!workSection) return;
-
-    const headerOffset = document.querySelector(".header")?.offsetHeight || 0;
-    const top = workSection.getBoundingClientRect().top + window.scrollY - headerOffset;
-
-    window.scrollTo({ top, behavior: "smooth" });
-  });
-
-  /* ---------- Dots: one per video ---------- */
-
-  videos.forEach((_, i) => {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "stage__dot" + (i === 0 ? " is-active" : "");
-    dot.setAttribute("aria-label", `Go to video ${i + 1}`);
-    dot.addEventListener("click", () => goTo(i));
-    dotsWrap?.appendChild(dot);
-  });
-
-  const dots = document.querySelectorAll(".stage__dot");
-
-  /* ---------- Video helpers ---------- */
-
-  // Assigns the real src once (lazy loading)
-  const load = (video) => {
-    const source = video.querySelector("source[data-src]");
-    if (!source) return;
-
-    source.src = source.dataset.src;
-    source.removeAttribute("data-src");
-    video.load();
-  };
-
-  const play = (video) => video.play()?.catch(() => {});
-
-  /* ---------- Switch ---------- */
-
-  function goTo(index) {
-    if (index === current || switching) return;
-
-    const prev = videos[current];
-    const next = videos[index];
-    if (!next) return;
-
-    switching = true;
-    load(next);
-    load(videos[(index + 1) % videos.length]); // preload the one after
-
-    const run = () => {
-      next.currentTime = 0;
-      next.classList.add("is-active");
-      prev.classList.remove("is-active");
-
-      dots[current]?.classList.remove("is-active");
-      dots[index]?.classList.add("is-active");
-
-      current = index;
-      switching = false;
-
-      if (visible) play(next);
-
-      // Pause the old video after the fade-out finishes
-      setTimeout(() => {
-        if (prev !== videos[current]) {
-          prev.pause();
-          prev.currentTime = 0;
-        }
-      }, 800);
+      frame = 0;
     };
 
-    if (next.readyState >= 3) run();
-    else next.addEventListener("canplay", run, { once: true });
+    const onScroll = () => {
+      if (frame) return;
+
+      frame = window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", onScroll, {
+      passive: true
+    });
+
+    update();
   }
 
-  // When a video ends, go to the next one (loops back to the first)
-  videos.forEach((video, i) => {
-    video.addEventListener("ended", () => {
-      if (i === current) goTo((i + 1) % videos.length);
-    });
-  });
+  /* ---------------------------------------------------------
+     2. NAVIGATION
+     --------------------------------------------------------- */
 
-  /* ---------- Play only while visible ---------- */
+  function initNavigation() {
+    const toggle = document.querySelector(SELECTORS.menuToggle);
 
-  new IntersectionObserver(
-    ([entry]) => {
-      visible = entry.isIntersecting;
-      const active = videos[current];
+    const menu = document.querySelector(SELECTORS.menu);
 
-      if (visible) play(active);
-      else active.pause();
-    },
-    { threshold: 0.15 }
-  ).observe(section);
+    if (!toggle || !menu) return;
 
-  window.addEventListener("load", () => {
-    if (videos[1]) load(videos[1]);
-  });
-})();
+    let isOpen = false;
 
-/* ════════════════════════════════════════════════════════════
-   4. WORK SLIDER
-   ════════════════════════════════════════════════════════════ */
+    const setOpen = (open) => {
+      isOpen = open;
 
-(() => {
-  const INITIAL_INDEX = 3; // card centered on load
+      menu.classList.toggle("is-open", open);
+      toggle.classList.toggle("is-active", open);
 
-  const track = document.getElementById("work-track");
-  const progress = document.getElementById("work-progress");
-  const currentEl = document.getElementById("work-current");
-  const totalEl = document.getElementById("work-total");
-  const cards = document.querySelectorAll(".work-card");
-  const arrows = document.querySelectorAll("[data-work-dir]");
+      toggle.setAttribute("aria-expanded", String(open));
 
-  if (!track || !cards.length) return;
+      menu.setAttribute("aria-hidden", String(!open));
 
-  const pad = (n) => String(n).padStart(2, "0");
-  let raf = null;
+      document.body.classList.toggle("menu-is-open", open);
 
-  /* ---------- Progress ---------- */
+      if (open) {
+        const firstLink = menu.querySelector("a[href]");
 
-  const updateProgress = () => {
-    if (!progress) return;
-
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    const ratio = maxScroll > 0 ? track.scrollLeft / maxScroll : 0;
-
-    progress.style.transform = `scaleX(${ratio})`;
-  };
-
-  track.addEventListener(
-    "scroll",
-    () => {
-      if (raf !== null) return;
-
-      raf = requestAnimationFrame(() => {
-        updateProgress();
-        raf = null;
-      });
-    },
-    { passive: true }
-  );
-
-  /* ---------- Arrows ---------- */
-
-  arrows.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      const step = cards[0].offsetWidth + gap;
-
-      track.scrollBy({ left: Number(btn.dataset.workDir) * step, behavior: "smooth" });
-    });
-  });
-
-  /* ---------- Counter ---------- */
-
-  const initCounter = () => {
-    if (totalEl) totalEl.textContent = pad(cards.length);
-
-    const list = Array.from(cards);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting || !currentEl) return;
-
-          const index = list.indexOf(entry.target);
-          if (index !== -1) currentEl.textContent = pad(index + 1);
+        firstLink?.focus({
+          preventScroll: true
         });
+      } else {
+        toggle.focus({
+          preventScroll: true
+        });
+      }
+    };
+
+    toggle.addEventListener("click", () => {
+      setOpen(!isOpen);
+    });
+
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      if (isOpen && !toggle.contains(event.target) && !menu.contains(event.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen) {
+        setOpen(false);
+      }
+    });
+
+    // Close the menu when switching to desktop layout.
+    window.addEventListener(
+      "resize",
+      () => {
+        if (window.innerWidth >= 1024 && isOpen) {
+          setOpen(false);
+        }
       },
-      { root: track, threshold: 0.6 }
+      { passive: true }
     );
 
-    list.forEach((card) => observer.observe(card));
-  };
+    menu.setAttribute("aria-hidden", "true");
+  }
 
-  /* ---------- Init ---------- */
+  /* ---------------------------------------------------------
+     3. STAGE — VIDEO SWITCHER
+     --------------------------------------------------------- */
 
-  window.addEventListener("load", () => {
-    const card = cards[Math.min(INITIAL_INDEX, cards.length - 1)];
+  function initStage() {
+    const section = document.querySelector(SELECTORS.stage);
 
-    track.scrollLeft = card.offsetLeft - track.offsetWidth / 2 + card.offsetWidth / 2;
+    const videos = [...document.querySelectorAll(SELECTORS.stageVideos)];
 
-    updateProgress();
-    initCounter();
-  });
+    const dotsWrap = document.querySelector(SELECTORS.stageDots);
+
+    const cta = document.querySelector(SELECTORS.stageCta);
+
+    const workSection = document.querySelector(SELECTORS.work);
+
+    if (!section || !videos.length) return;
+
+    let currentIndex = Math.max(
+      0,
+      videos.findIndex((video) => video.classList.contains("is-active"))
+    );
+
+    let isVisible = false;
+    let isSwitching = false;
+    let switchToken = 0;
+
+    const loadVideo = (video) => {
+      const source = video.querySelector("source[data-src]");
+
+      if (!source) return;
+
+      source.src = source.dataset.src;
+      source.removeAttribute("data-src");
+
+      video.load();
+    };
+
+    const playVideo = (video) => {
+      if (!isVisible || document.hidden) return;
+
+      const promise = video.play();
+
+      if (promise?.catch) {
+        promise.catch(() => {});
+      }
+    };
+
+    const pauseVideo = (video) => {
+      video.pause();
+    };
+
+    // Create navigation dots.
+    if (dotsWrap && !dotsWrap.children.length) {
+      videos.forEach((_, index) => {
+        const dot = document.createElement("button");
+
+        dot.type = "button";
+        dot.className = "stage__dot";
+
+        dot.setAttribute("aria-label", `Go to video ${index + 1}`);
+
+        dot.setAttribute("aria-pressed", String(index === currentIndex));
+
+        dot.addEventListener("click", () => {
+          goTo(index);
+        });
+
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    const dots = dotsWrap ? [...dotsWrap.querySelectorAll(".stage__dot")] : [];
+
+    const updateDots = () => {
+      dots.forEach((dot, index) => {
+        const active = index === currentIndex;
+
+        dot.classList.toggle("is-active", active);
+
+        dot.setAttribute("aria-pressed", String(active));
+      });
+    };
+
+    function goTo(nextIndex) {
+      if (nextIndex < 0 || nextIndex >= videos.length || nextIndex === currentIndex || isSwitching) {
+        return;
+      }
+
+      const previousVideo = videos[currentIndex];
+      const nextVideo = videos[nextIndex];
+
+      const token = ++switchToken;
+
+      isSwitching = true;
+
+      loadVideo(nextVideo);
+
+      // Prepare the following video in the background.
+      const followingVideo = videos[(nextIndex + 1) % videos.length];
+
+      if (followingVideo !== nextVideo) {
+        loadVideo(followingVideo);
+      }
+
+      const finishSwitch = () => {
+        if (token !== switchToken) return;
+
+        nextVideo.removeEventListener("canplay", finishSwitch);
+
+        nextVideo.removeEventListener("error", handleError);
+
+        nextVideo.currentTime = 0;
+
+        nextVideo.classList.add("is-active");
+        previousVideo.classList.remove("is-active");
+
+        currentIndex = nextIndex;
+        isSwitching = false;
+
+        updateDots();
+
+        if (isVisible) {
+          playVideo(nextVideo);
+        }
+
+        // Stop the previous video after the fade transition.
+        window.setTimeout(
+          () => {
+            if (previousVideo !== videos[currentIndex]) {
+              pauseVideo(previousVideo);
+              previousVideo.currentTime = 0;
+            }
+          },
+          reducedMotion ? 0 : 850
+        );
+      };
+
+      const handleError = () => {
+        if (token !== switchToken) return;
+
+        nextVideo.removeEventListener("canplay", finishSwitch);
+
+        isSwitching = false;
+      };
+
+      if (nextVideo.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+        finishSwitch();
+      } else {
+        nextVideo.addEventListener("canplay", finishSwitch, { once: true });
+
+        nextVideo.addEventListener("error", handleError, { once: true });
+      }
+    }
+
+    // Automatically switch when a video ends.
+    videos.forEach((video, index) => {
+      video.addEventListener("ended", () => {
+        if (index === currentIndex) {
+          goTo((currentIndex + 1) % videos.length);
+        }
+      });
+    });
+
+    // Scroll to the Work section.
+    cta?.addEventListener("click", () => {
+      if (!workSection) return;
+
+      workSection.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        block: "start"
+      });
+    });
+
+    // Play videos only when the stage is visible.
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = entry.isIntersecting;
+
+          if (isVisible) {
+            playVideo(videos[currentIndex]);
+          } else {
+            videos.forEach(pauseVideo);
+          }
+        },
+        {
+          threshold: 0.15
+        }
+      );
+
+      observer.observe(section);
+    } else {
+      isVisible = true;
+      playVideo(videos[currentIndex]);
+    }
+
+    // Pause videos when the browser tab is inactive.
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        videos.forEach(pauseVideo);
+      } else if (isVisible) {
+        playVideo(videos[currentIndex]);
+      }
+    });
+
+    // Load the second video after the first is ready.
+    if (videos[1]) {
+      const preloadNext = () => {
+        loadVideo(videos[1]);
+      };
+
+      videos[0].addEventListener("canplay", preloadNext, { once: true });
+    }
+
+    updateDots();
+  }
+
+  /* ---------------------------------------------------------
+     4. WORK — HORIZONTAL SLIDER
+     --------------------------------------------------------- */
+
+  function initWorkSlider() {
+    const track = document.querySelector(SELECTORS.workTrack);
+
+    if (!track) return;
+
+    const cards = [...track.querySelectorAll(SELECTORS.workCards)];
+
+    if (!cards.length) return;
+
+    const progress = document.querySelector(SELECTORS.workProgress);
+
+    const currentOutput = document.querySelector(SELECTORS.workCurrent);
+
+    const totalOutput = document.querySelector(SELECTORS.workTotal);
+
+    const arrows = [...document.querySelectorAll(SELECTORS.workArrows)];
+
+    const initialIndex = Math.min(3, cards.length - 1);
+
+    let activeIndex = initialIndex;
+    let scrollFrame = 0;
+    let resizeFrame = 0;
+
+    if (totalOutput) {
+      totalOutput.textContent = pad(cards.length);
+    }
+
+    // Find the card closest to the center of the track.
+    const getCenteredIndex = () => {
+      const trackCenter = track.getBoundingClientRect().left + track.clientWidth / 2;
+
+      let closestIndex = 0;
+      let closestDistance = Infinity;
+
+      cards.forEach((card, index) => {
+        const rect = card.getBoundingClientRect();
+
+        const cardCenter = rect.left + rect.width / 2;
+
+        const distance = Math.abs(trackCenter - cardCenter);
+
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIndex = index;
+        }
+      });
+
+      return closestIndex;
+    };
+
+    const updateUI = () => {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+
+      const ratio = maxScroll > 0 ? track.scrollLeft / maxScroll : 0;
+
+      if (progress) {
+        progress.style.transform = `scaleX(${Math.max(0, Math.min(1, ratio))})`;
+      }
+
+      const nextIndex = getCenteredIndex();
+
+      if (nextIndex !== activeIndex) {
+        activeIndex = nextIndex;
+
+        if (currentOutput) {
+          currentOutput.textContent = pad(activeIndex + 1);
+        }
+      }
+    };
+
+    const scheduleUpdate = () => {
+      if (scrollFrame) return;
+
+      scrollFrame = window.requestAnimationFrame(() => {
+        updateUI();
+        scrollFrame = 0;
+      });
+    };
+
+    // Center a specific card inside the slider.
+    const scrollToCard = (index) => {
+      const card = cards[index];
+
+      if (!card) return;
+
+      const trackRect = track.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+
+      const delta = cardRect.left + cardRect.width / 2 - (trackRect.left + track.clientWidth / 2);
+
+      track.scrollTo({
+        left: track.scrollLeft + delta,
+        behavior: reducedMotion ? "auto" : "smooth"
+      });
+    };
+
+    track.addEventListener("scroll", scheduleUpdate, { passive: true });
+
+    // Previous / Next buttons.
+    arrows.forEach((button) => {
+      button.addEventListener("click", () => {
+        const direction = Number(button.dataset.workDir);
+
+        if (!Number.isFinite(direction) || direction === 0) {
+          return;
+        }
+
+        const current = getCenteredIndex();
+
+        const target = Math.max(0, Math.min(cards.length - 1, current + Math.sign(direction)));
+
+        scrollToCard(target);
+      });
+    });
+
+    const initializePosition = () => {
+      scrollToCard(initialIndex);
+      updateUI();
+    };
+
+    // Wait for layout and images before positioning.
+    if (document.readyState === "complete") {
+      window.requestAnimationFrame(initializePosition);
+    } else {
+      window.addEventListener("load", initializePosition, { once: true });
+    }
+
+    // Recalculate after responsive layout changes.
+    if ("ResizeObserver" in window) {
+      const resizeObserver = new ResizeObserver(() => {
+        if (resizeFrame) {
+          cancelAnimationFrame(resizeFrame);
+        }
+
+        resizeFrame = requestAnimationFrame(() => {
+          scrollToCard(activeIndex);
+          updateUI();
+
+          resizeFrame = 0;
+        });
+      });
+
+      resizeObserver.observe(track);
+    } else {
+      window.addEventListener(
+        "resize",
+        () => {
+          if (resizeFrame) {
+            cancelAnimationFrame(resizeFrame);
+          }
+
+          resizeFrame = requestAnimationFrame(() => {
+            scrollToCard(activeIndex);
+            updateUI();
+
+            resizeFrame = 0;
+          });
+        },
+        { passive: true }
+      );
+    }
+
+    updateUI();
+  }
+
+  /* ---------------------------------------------------------
+     INIT
+     --------------------------------------------------------- */
+
+  function init() {
+    initHeader();
+    initNavigation();
+    initStage();
+    initWorkSlider();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
 })();
