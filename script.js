@@ -1,57 +1,74 @@
-const track = document.getElementById("categoriesTrack");
-
-const nextBtn = document.getElementById("nextCategory");
-const prevBtn = document.getElementById("prevCategory");
-
-nextBtn.addEventListener("click", () => {
-  track.scrollBy({
-    left: 350,
-    behavior: "smooth"
-  });
-});
-
-prevBtn.addEventListener("click", () => {
-  track.scrollBy({
-    left: -350,
-    behavior: "smooth"
-  });
-});
-
 /* =========================================================
-   LUXIEV — INTERACTIONS
-   Header · Navigation · Stage · Work slider
+   MEILM — INTERACTIONS
+   Categories · Header · Navigation · Stage · Work slider
    ========================================================= */
 
 (() => {
   "use strict";
 
-  const SELECTORS = {
-    header: ".header",
-    menuToggle: "#nav-toggle",
-    menu: "#nav-menu",
-    stage: "#stage",
-    stageCta: "#stage-cta",
-    stageDots: "#stage-dots",
-    stageVideos: ".stage__video",
-    work: "#work",
-    workTrack: "#work-track",
-    workCards: ".work-card",
-    workProgress: "#work-progress",
-    workCurrent: "#work-current",
-    workTotal: "#work-total",
-    workArrows: "[data-work-dir]"
-  };
-
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const pad = (value) => String(value).padStart(2, "0");
+  /* ---------------------------------------------------------
+     1. CATEGORIES — PREV / NEXT
+     --------------------------------------------------------- */
+
+  function initCategories() {
+    const track = document.getElementById("categoriesTrack");
+    const nextBtn = document.getElementById("nextCategory");
+    const prevBtn = document.getElementById("prevCategory");
+
+    if (!track) return;
+
+    let frame = 0;
+
+    // المسافة = عرض كارت واحد + الـ gap، بدل رقم ثابت
+    const getStep = () => {
+      const card = track.querySelector(".category-card");
+      if (!card) return track.clientWidth;
+
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return card.getBoundingClientRect().width + gap;
+    };
+
+    const scrollByCards = (direction) => {
+      track.scrollBy({
+        left: getStep() * direction,
+        behavior: reducedMotion ? "auto" : "smooth"
+      });
+    };
+
+    // تعطيل الزرار لما توصل لأول أو آخر الشريط
+    const updateButtons = () => {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+
+      if (prevBtn) prevBtn.disabled = track.scrollLeft <= 1;
+      if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 1;
+
+      frame = 0;
+    };
+
+    nextBtn?.addEventListener("click", () => scrollByCards(1));
+    prevBtn?.addEventListener("click", () => scrollByCards(-1));
+
+    track.addEventListener(
+      "scroll",
+      () => {
+        if (!frame) frame = requestAnimationFrame(updateButtons);
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("resize", updateButtons, { passive: true });
+
+    updateButtons();
+  }
 
   /* ---------------------------------------------------------
-     1. HEADER
+     2. HEADER
      --------------------------------------------------------- */
 
   function initHeader() {
-    const header = document.querySelector(SELECTORS.header);
+    const header = document.querySelector(".header");
     if (!header) return;
 
     const threshold = 50;
@@ -59,69 +76,53 @@ prevBtn.addEventListener("click", () => {
 
     const update = () => {
       header.classList.toggle("header--scrolled", window.scrollY > threshold);
-
       frame = 0;
     };
 
-    const onScroll = () => {
-      if (frame) return;
-
-      frame = window.requestAnimationFrame(update);
-    };
-
-    window.addEventListener("scroll", onScroll, {
-      passive: true
-    });
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!frame) frame = window.requestAnimationFrame(update);
+      },
+      { passive: true }
+    );
 
     update();
   }
 
   /* ---------------------------------------------------------
-     2. NAVIGATION
+     3. NAVIGATION
      --------------------------------------------------------- */
 
   function initNavigation() {
-    const toggle = document.querySelector(SELECTORS.menuToggle);
-
-    const menu = document.querySelector(SELECTORS.menu);
+    const toggle = document.getElementById("nav-toggle");
+    const menu = document.getElementById("nav-menu");
 
     if (!toggle || !menu) return;
 
     let isOpen = false;
 
-    const setOpen = (open) => {
+    // restoreFocus: نرجّع الفوكس للزرار بس لما القفل يكون منه أو من Esc
+    const setOpen = (open, restoreFocus = false) => {
       isOpen = open;
 
       menu.classList.toggle("is-open", open);
       toggle.classList.toggle("is-active", open);
-
       toggle.setAttribute("aria-expanded", String(open));
-
       menu.setAttribute("aria-hidden", String(!open));
-
       document.body.classList.toggle("menu-is-open", open);
 
       if (open) {
-        const firstLink = menu.querySelector("a[href]");
-
-        firstLink?.focus({
-          preventScroll: true
-        });
-      } else {
-        toggle.focus({
-          preventScroll: true
-        });
+        menu.querySelector("a[href]")?.focus({ preventScroll: true });
+      } else if (restoreFocus) {
+        toggle.focus({ preventScroll: true });
       }
     };
 
-    toggle.addEventListener("click", () => {
-      setOpen(!isOpen);
-    });
+    toggle.addEventListener("click", () => setOpen(!isOpen, true));
 
     menu.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        setOpen(false);
-      }
+      if (event.target.closest("a")) setOpen(false);
     });
 
     document.addEventListener("pointerdown", (event) => {
@@ -131,39 +132,22 @@ prevBtn.addEventListener("click", () => {
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && isOpen) {
-        setOpen(false);
-      }
+      if (event.key === "Escape" && isOpen) setOpen(false, true);
     });
-
-    // Close the menu when switching to desktop layout.
-    window.addEventListener(
-      "resize",
-      () => {
-        if (window.innerWidth >= 1024 && isOpen) {
-          setOpen(false);
-        }
-      },
-      { passive: true }
-    );
 
     menu.setAttribute("aria-hidden", "true");
   }
 
   /* ---------------------------------------------------------
-     3. STAGE — VIDEO SWITCHER
+     4. STAGE — VIDEO SWITCHER
      --------------------------------------------------------- */
 
   function initStage() {
-    const section = document.querySelector(SELECTORS.stage);
-
-    const videos = [...document.querySelectorAll(SELECTORS.stageVideos)];
-
-    const dotsWrap = document.querySelector(SELECTORS.stageDots);
-
-    const cta = document.querySelector(SELECTORS.stageCta);
-
-    const workSection = document.querySelector(SELECTORS.work);
+    const section = document.getElementById("stage");
+    const videos = [...document.querySelectorAll(".stage__video")];
+    const dotsWrap = document.getElementById("stage-dots");
+    const cta = document.getElementById("stage-cta");
+    const workSection = document.getElementById("work");
 
     if (!section || !videos.length) return;
 
@@ -178,44 +162,29 @@ prevBtn.addEventListener("click", () => {
 
     const loadVideo = (video) => {
       const source = video.querySelector("source[data-src]");
-
       if (!source) return;
 
       source.src = source.dataset.src;
       source.removeAttribute("data-src");
-
       video.load();
     };
 
     const playVideo = (video) => {
       if (!isVisible || document.hidden) return;
-
-      const promise = video.play();
-
-      if (promise?.catch) {
-        promise.catch(() => {});
-      }
+      video.play()?.catch?.(() => {});
     };
 
-    const pauseVideo = (video) => {
-      video.pause();
-    };
+    const pauseVideo = (video) => video.pause();
 
-    // Create navigation dots.
+    // Navigation dots
     if (dotsWrap && !dotsWrap.children.length) {
       videos.forEach((_, index) => {
         const dot = document.createElement("button");
 
         dot.type = "button";
         dot.className = "stage__dot";
-
         dot.setAttribute("aria-label", `Go to video ${index + 1}`);
-
-        dot.setAttribute("aria-pressed", String(index === currentIndex));
-
-        dot.addEventListener("click", () => {
-          goTo(index);
-        });
+        dot.addEventListener("click", () => goTo(index));
 
         dotsWrap.appendChild(dot);
       });
@@ -226,9 +195,7 @@ prevBtn.addEventListener("click", () => {
     const updateDots = () => {
       dots.forEach((dot, index) => {
         const active = index === currentIndex;
-
         dot.classList.toggle("is-active", active);
-
         dot.setAttribute("aria-pressed", String(active));
       });
     };
@@ -240,29 +207,28 @@ prevBtn.addEventListener("click", () => {
 
       const previousVideo = videos[currentIndex];
       const nextVideo = videos[nextIndex];
-
       const token = ++switchToken;
 
       isSwitching = true;
-
       loadVideo(nextVideo);
 
-      // Prepare the following video in the background.
+      // Prepare the following video in the background
       const followingVideo = videos[(nextIndex + 1) % videos.length];
+      if (followingVideo !== nextVideo) loadVideo(followingVideo);
 
-      if (followingVideo !== nextVideo) {
-        loadVideo(followingVideo);
-      }
+      const handleError = () => {
+        if (token !== switchToken) return;
+        nextVideo.removeEventListener("canplay", finishSwitch);
+        isSwitching = false;
+      };
 
-      const finishSwitch = () => {
+      function finishSwitch() {
         if (token !== switchToken) return;
 
         nextVideo.removeEventListener("canplay", finishSwitch);
-
         nextVideo.removeEventListener("error", handleError);
 
         nextVideo.currentTime = 0;
-
         nextVideo.classList.add("is-active");
         previousVideo.classList.remove("is-active");
 
@@ -270,12 +236,9 @@ prevBtn.addEventListener("click", () => {
         isSwitching = false;
 
         updateDots();
+        playVideo(nextVideo);
 
-        if (isVisible) {
-          playVideo(nextVideo);
-        }
-
-        // Stop the previous video after the fade transition.
+        // Stop the previous video after the fade
         window.setTimeout(
           () => {
             if (previousVideo !== videos[currentIndex]) {
@@ -285,47 +248,34 @@ prevBtn.addEventListener("click", () => {
           },
           reducedMotion ? 0 : 850
         );
-      };
-
-      const handleError = () => {
-        if (token !== switchToken) return;
-
-        nextVideo.removeEventListener("canplay", finishSwitch);
-
-        isSwitching = false;
-      };
+      }
 
       if (nextVideo.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
         finishSwitch();
       } else {
         nextVideo.addEventListener("canplay", finishSwitch, { once: true });
-
         nextVideo.addEventListener("error", handleError, { once: true });
       }
     }
 
-    // Automatically switch when a video ends.
+    // Auto-advance when a video ends
     videos.forEach((video, index) => {
       video.addEventListener("ended", () => {
-        if (index === currentIndex) {
-          goTo((currentIndex + 1) % videos.length);
-        }
+        if (index === currentIndex) goTo((currentIndex + 1) % videos.length);
       });
     });
 
-    // Scroll to the Work section.
+    // CTA → Work section
     cta?.addEventListener("click", () => {
-      if (!workSection) return;
-
-      workSection.scrollIntoView({
+      workSection?.scrollIntoView({
         behavior: reducedMotion ? "auto" : "smooth",
         block: "start"
       });
     });
 
-    // Play videos only when the stage is visible.
+    // Play only while the stage is visible
     if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(
+      new IntersectionObserver(
         ([entry]) => {
           isVisible = entry.isIntersecting;
 
@@ -335,18 +285,14 @@ prevBtn.addEventListener("click", () => {
             videos.forEach(pauseVideo);
           }
         },
-        {
-          threshold: 0.15
-        }
-      );
-
-      observer.observe(section);
+        { threshold: 0.15 }
+      ).observe(section);
     } else {
       isVisible = true;
       playVideo(videos[currentIndex]);
     }
 
-    // Pause videos when the browser tab is inactive.
+    // Pause when the tab is hidden
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         videos.forEach(pauseVideo);
@@ -355,50 +301,30 @@ prevBtn.addEventListener("click", () => {
       }
     });
 
-    // Load the second video after the first is ready.
+    // Preload the second video once the first is ready
     if (videos[1]) {
-      const preloadNext = () => {
-        loadVideo(videos[1]);
-      };
-
-      videos[0].addEventListener("canplay", preloadNext, { once: true });
+      videos[0].addEventListener("canplay", () => loadVideo(videos[1]), { once: true });
     }
 
     updateDots();
   }
 
   /* ---------------------------------------------------------
-     4. WORK — HORIZONTAL SLIDER
+     5. WORK — CENTERED HORIZONTAL SLIDER
      --------------------------------------------------------- */
 
   function initWorkSlider() {
-    const track = document.querySelector(SELECTORS.workTrack);
-
+    const track = document.getElementById("work-track");
     if (!track) return;
 
-    const cards = [...track.querySelectorAll(SELECTORS.workCards)];
-
+    const cards = [...track.querySelectorAll(".work-card")];
     if (!cards.length) return;
 
-    const progress = document.querySelector(SELECTORS.workProgress);
-
-    const currentOutput = document.querySelector(SELECTORS.workCurrent);
-
-    const totalOutput = document.querySelector(SELECTORS.workTotal);
-
-    const arrows = [...document.querySelectorAll(SELECTORS.workArrows)];
-
-    const initialIndex = Math.min(3, cards.length - 1);
-
-    let activeIndex = initialIndex;
+    let activeIndex = Math.min(3, cards.length - 1);
     let scrollFrame = 0;
     let resizeFrame = 0;
 
-    if (totalOutput) {
-      totalOutput.textContent = pad(cards.length);
-    }
-
-    // Find the card closest to the center of the track.
+    // Card closest to the track's center
     const getCenteredIndex = () => {
       const trackCenter = track.getBoundingClientRect().left + track.clientWidth / 2;
 
@@ -407,10 +333,7 @@ prevBtn.addEventListener("click", () => {
 
       cards.forEach((card, index) => {
         const rect = card.getBoundingClientRect();
-
-        const cardCenter = rect.left + rect.width / 2;
-
-        const distance = Math.abs(trackCenter - cardCenter);
+        const distance = Math.abs(trackCenter - (rect.left + rect.width / 2));
 
         if (distance < closestDistance) {
           closestDistance = distance;
@@ -421,119 +344,104 @@ prevBtn.addEventListener("click", () => {
       return closestIndex;
     };
 
-    const updateUI = () => {
-      const maxScroll = track.scrollWidth - track.clientWidth;
-
-      const ratio = maxScroll > 0 ? track.scrollLeft / maxScroll : 0;
-
-      if (progress) {
-        progress.style.transform = `scaleX(${Math.max(0, Math.min(1, ratio))})`;
-      }
-
-      const nextIndex = getCenteredIndex();
-
-      if (nextIndex !== activeIndex) {
-        activeIndex = nextIndex;
-
-        if (currentOutput) {
-          currentOutput.textContent = pad(activeIndex + 1);
-        }
-      }
-    };
-
-    const scheduleUpdate = () => {
-      if (scrollFrame) return;
-
-      scrollFrame = window.requestAnimationFrame(() => {
-        updateUI();
-        scrollFrame = 0;
-      });
-    };
-
-    // Center a specific card inside the slider.
-    const scrollToCard = (index) => {
+    const scrollToCard = (index, smooth = true) => {
       const card = cards[index];
-
       if (!card) return;
 
       const trackRect = track.getBoundingClientRect();
       const cardRect = card.getBoundingClientRect();
-
       const delta = cardRect.left + cardRect.width / 2 - (trackRect.left + track.clientWidth / 2);
 
       track.scrollTo({
         left: track.scrollLeft + delta,
-        behavior: reducedMotion ? "auto" : "smooth"
+        behavior: smooth && !reducedMotion ? "smooth" : "auto"
       });
     };
 
-    track.addEventListener("scroll", scheduleUpdate, { passive: true });
+    // Remember which card is centered, so resize keeps it in place
+    track.addEventListener(
+      "scroll",
+      () => {
+        if (scrollFrame) return;
 
-    // Previous / Next buttons.
-    arrows.forEach((button) => {
-      button.addEventListener("click", () => {
-        const direction = Number(button.dataset.workDir);
+        scrollFrame = requestAnimationFrame(() => {
+          activeIndex = getCenteredIndex();
+          scrollFrame = 0;
+        });
+      },
+      { passive: true }
+    );
 
-        if (!Number.isFinite(direction) || direction === 0) {
-          return;
-        }
+    // Initial position after layout and images
+    const initializePosition = () => scrollToCard(activeIndex, false);
 
-        const current = getCenteredIndex();
-
-        const target = Math.max(0, Math.min(cards.length - 1, current + Math.sign(direction)));
-
-        scrollToCard(target);
-      });
-    });
-
-    const initializePosition = () => {
-      scrollToCard(initialIndex);
-      updateUI();
-    };
-
-    // Wait for layout and images before positioning.
     if (document.readyState === "complete") {
-      window.requestAnimationFrame(initializePosition);
+      requestAnimationFrame(initializePosition);
     } else {
       window.addEventListener("load", initializePosition, { once: true });
     }
 
-    // Recalculate after responsive layout changes.
-    if ("ResizeObserver" in window) {
-      const resizeObserver = new ResizeObserver(() => {
-        if (resizeFrame) {
-          cancelAnimationFrame(resizeFrame);
-        }
+    // Re-center after responsive layout changes
+    const onResize = () => {
+      if (resizeFrame) cancelAnimationFrame(resizeFrame);
 
-        resizeFrame = requestAnimationFrame(() => {
-          scrollToCard(activeIndex);
-          updateUI();
-
-          resizeFrame = 0;
-        });
+      resizeFrame = requestAnimationFrame(() => {
+        scrollToCard(activeIndex, false);
+        resizeFrame = 0;
       });
+    };
 
-      resizeObserver.observe(track);
+    if ("ResizeObserver" in window) {
+      // نتجاهل تغيّر الارتفاع (زي تحميل الصور الـ lazy) عشان الشريط ما يتشدّش من إيد المستخدم
+      let lastWidth = track.clientWidth;
+
+      new ResizeObserver(() => {
+        const width = track.clientWidth;
+        if (width === lastWidth) return;
+
+        lastWidth = width;
+        onResize();
+      }).observe(track);
     } else {
-      window.addEventListener(
-        "resize",
-        () => {
-          if (resizeFrame) {
-            cancelAnimationFrame(resizeFrame);
-          }
-
-          resizeFrame = requestAnimationFrame(() => {
-            scrollToCard(activeIndex);
-            updateUI();
-
-            resizeFrame = 0;
-          });
-        },
-        { passive: true }
-      );
+      window.addEventListener("resize", onResize, { passive: true });
     }
+  }
 
-    updateUI();
+  /* ---------------------------------------------------------
+     6. FOOTER — LEGAL & PRIVACY TOGGLE
+     --------------------------------------------------------- */
+
+  function initLegal() {
+    const toggle = document.querySelector(".footer-legal-toggle");
+    const content = document.querySelector(".footer-legal-content");
+
+    if (!toggle || !content) return;
+
+    const setOpen = (open) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      content.classList.toggle("is-open", open);
+    };
+
+    const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+
+    // فتح وقفل لما تضغط على الخصوصية
+    toggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setOpen(!isOpen());
+    });
+
+    // الضغط جوه النص نفسه ما يقفلوش
+    content.addEventListener("click", (event) => event.stopPropagation());
+
+    // يقفل لما تضغط على أي حاجة تانية
+    document.addEventListener("click", () => {
+      if (isOpen()) setOpen(false);
+    });
+
+    // يقفل بزرار Esc
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen()) setOpen(false);
+    });
   }
 
   /* ---------------------------------------------------------
@@ -541,10 +449,12 @@ prevBtn.addEventListener("click", () => {
      --------------------------------------------------------- */
 
   function init() {
+    initCategories();
     initHeader();
     initNavigation();
     initStage();
     initWorkSlider();
+    initLegal();
   }
 
   if (document.readyState === "loading") {
