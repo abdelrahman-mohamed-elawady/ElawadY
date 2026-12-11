@@ -44,7 +44,10 @@
                 </button>
 
                 <a class="header__logo-link" href="#" aria-label="Home">
-                    <img class="header__logo" src="Logo.svg" alt="MEILM" />
+                    <picture>
+                        <source media="(min-width: 768px)" srcset="Logo-Laptop.svg" />
+                        <img class="header__logo" src="Logo.svg" alt="MEILM" />
+                    </picture>
                 </a>
 
                 <a class="header__email" href="#" aria-label="">
@@ -331,7 +334,10 @@
                 <hr class="footer-line" />
 
                 <a href="#" class="footer-logo" aria-label="MEILM">
-                    <img src="Logo-Footer-Mobile.svg" alt="MEILM" class="footer-logo-img" />
+                    <picture>
+                        <source media="(min-width: 768px)" srcset="/assets/Logo-Footer-Laptop.svg" />
+                        <img src="Logo-Footer.svg" alt="MEILM" class="footer-logo-img" />
+                    </picture>
                 </a>
             </div>
         </footer>
