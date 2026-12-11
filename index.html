@@ -127,12 +127,34 @@
                 </div>
 
                 <div class="categories-controls">
-                    <button id="prevCategory" aria-label="Previous">
-                        <i data-lucide="chevron-left"></i>
+                    <button id="prevCategory" type="button" aria-label="Previous">
+                        <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="m15 18-6-6 6-6" />
+                        </svg>
                     </button>
 
-                    <button id="nextCategory" aria-label="Next">
-                        <i data-lucide="chevron-right"></i>
+                    <button id="nextCategory" type="button" aria-label="Next">
+                        <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="m9 18 6-6-6-6" />
+                        </svg>
                     </button>
                 </div>
             </section>
@@ -399,41 +421,6 @@
                 </nav>
             </div>
         </div>
-
-        <script src="https://unpkg.com/lucide@latest"></script>
-
-        <script>
-            lucide.createIcons();
-        </script>
-
         <script src="script.js"></script>
-        <script>
-            const legalToggle = document.querySelector(".footer-legal-toggle");
-            const legalContent = document.querySelector(".footer-legal-content");
-
-            function closeLegal() {
-                legalToggle.setAttribute("aria-expanded", "false");
-                legalContent.classList.remove("is-open");
-            }
-
-            // فتح وقفل لما تضغط على الخصوصية
-            legalToggle.addEventListener("click", (e) => {
-                e.stopPropagation();
-                const isOpen = legalToggle.getAttribute("aria-expanded") === "true";
-                legalToggle.setAttribute("aria-expanded", String(!isOpen));
-                legalContent.classList.toggle("is-open", !isOpen);
-            });
-
-            // الضغط جوه النص نفسه ما يقفلوش
-            legalContent.addEventListener("click", (e) => e.stopPropagation());
-
-            // يقفل لما تضغط على أي حاجة تانية
-            document.addEventListener("click", closeLegal);
-
-            // يقفل بزرار Esc
-            document.addEventListener("keydown", (e) => {
-                if (e.key === "Escape") closeLegal();
-            });
-        </script>
     </body>
 </html>
