@@ -1164,6 +1164,95 @@ button {
     }
 }
 
+
+/* زرار الخصوصية */
+.footer-legal-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    transition: color 0.3s ease;
+}
+
+.footer-legal-toggle:hover,
+.footer-legal-toggle[aria-expanded="true"] {
+    color: #fff;
+}
+
+.footer-legal-arrow {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.footer-legal-toggle[aria-expanded="true"] .footer-legal-arrow {
+    transform: rotate(180deg);
+}
+
+/* النص اللي بيفتح ويقفل بحركة ناعمة */
+.footer-legal-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+}
+
+.footer-legal-content.is-open {
+    grid-template-rows: 1fr;
+}
+
+.footer-legal-inner {
+    overflow: hidden;
+}
+
+.footer-legal-inner p {
+    margin: 12px 0 0;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* جروبات السوشيال والتواصل */
+.footer-social {
+    gap: 16px;
+}
+
+.footer-social-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+@media (min-width: 768px) {
+    .footer-legal-inner p {
+        font-size: 13px;
+    }
+
+    .footer-social {
+        gap: 20px;
+    }
+
+    .footer-social-group {
+        gap: 12px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .footer-social-group {
+        align-items: flex-start;
+    }
+
+    .footer-legal-inner p {
+        max-width: 480px;
+    }
+}
 /* ════════════════════════════════════════════════════════════
    9. NAVIGATION DROPDOWN
    ════════════════════════════════════════════════════════════ */
