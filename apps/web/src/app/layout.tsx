@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { AnnouncementBar } from "@/features/layout/components/AnnouncementBar/AnnouncementBar";
+
 import Header from "@/features/layout/components/Header/Header";
 import { Footer } from "@/features/layout/components/Footer/Footer";
 import { Inter } from "next/font/google";
@@ -24,8 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-     <body className={inter.variable}>
-        <AnnouncementBar />
+      <body className={inter.variable}>
         <Header />
         {children}
         <Footer />
