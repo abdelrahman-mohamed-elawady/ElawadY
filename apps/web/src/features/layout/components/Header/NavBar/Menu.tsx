@@ -41,7 +41,7 @@ export default function Menu({ isOpen, onToggle, onClose }: Props) {
         aria-label="Main menu"
         aria-hidden={!isOpen}
         inert={!isOpen}
-        className={`absolute left-0 top-full w-full grid bg-white border-t border-black/10 transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`absolute left-0 top-full w-full grid bg-white  transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
